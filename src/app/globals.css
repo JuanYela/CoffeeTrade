@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta CoffeeTrade — Academia de café */
+  --color-coffee-50:  #faf4f0;
+  --color-coffee-100: #f2e2d6;
+  --color-coffee-200: #e0beaa;
+  --color-coffee-300: #c89070;
+  --color-coffee-400: #ae6842;
+  --color-coffee-500: #8c4a28;
+  --color-coffee-600: #703c20;
+  --color-coffee-700: #542d18;
+  --color-coffee-800: #371d10;
+  --color-coffee-900: #1c0e08;
+
+  --color-parchment-50:  #fffdf8;
+  --color-parchment-100: #fdf6e8;
+  --color-parchment-200: #f8eace;
+  --color-parchment-300: #f0d8aa;
+
+  --color-sage-50:  #f1f5ec;
+  --color-sage-100: #dce8d2;
+  --color-sage-200: #b4cfa2;
+  --color-sage-300: #82aa6a;
+  --color-sage-400: #5e8949;
+  --color-sage-500: #476c39;
+  --color-sage-600: #35532c;
+  --color-sage-700: #253d1f;
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:root {
+  --bg-primary:   #ffffff;
+  --text-primary: #1c0e08;
+  --text-muted:   #6b5550;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animaciones de entrada */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Estado inicial — invisible hasta que JS aplica .animate */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+.reveal-fade.animate {
+  opacity: 1;
+}
+
+/* Delays para stagger */
+.delay-1 { transition-delay: 80ms; }
+.delay-2 { transition-delay: 160ms; }
+.delay-3 { transition-delay: 240ms; }
+.delay-4 { transition-delay: 320ms; }
+.delay-5 { transition-delay: 400ms; }
+.delay-6 { transition-delay: 480ms; }
+
+/* Coffee bean background pattern */
+.coffee-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cellipse cx='30' cy='30' rx='12' ry='18' fill='none' stroke='%238c4a28' stroke-width='1.5' transform='rotate(-30 30 30)'/%3E%3Cline x1='30' y1='12' x2='30' y2='48' stroke='%238c4a28' stroke-width='1' transform='rotate(-30 30 30)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 60px 60px;
+}
